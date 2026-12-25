@@ -1,4 +1,4 @@
-<!-- Carnet de chants — version 1.51 — généré le 2026-12-25 à 09:50 UTC -->
+<!-- Carnet de chants — version 1.52 — généré le 2026-12-25 à 10:20 UTC -->
 <!DOCTYPE html>
 <html lang="fr" class="h-full">
 <head>
@@ -2085,7 +2085,7 @@
 		authDomain: "carnetchants.firebaseapp.com",
 		databaseURL: "https://carnetchants-default-rtdb.europe-west1.firebasedatabase.app",
 		projectId: "carnetchants",
-		appId: "1:96239503634:web:4c1aa06a20b2a2f773cbcb"	
+		appId: "1:96239503634:web:4c1aa06a20b2a2f773cbcb"
     };
     const FB_SDK = 'https://www.gstatic.com/firebasejs/12.0.0/';
     const GROUP_MAX_AGE = 12 * 3600 * 1000;   // un groupe inactif depuis 12 h n'est plus proposé
@@ -2256,11 +2256,11 @@
         #searchBar input[type=search], #searchBar select { font-size: .85rem; padding: .35rem .5rem; border: 1px solid #94a3b8; border-radius: .75rem; background: transparent; color: inherit; }
         #searchBar select option { color: #1e293b; }
         #plBtn { padding: .35rem .5rem; border-radius: .75rem; background: #0ea5e9; color: #fff; }
+        #searchBtn svg { width: 1.5rem; height: 1.5rem; }
+        #results .logo-wrap:not(.is-online) { display: none; }
         #plBtn.on { background: #f59e0b; }
     </style>`);
     const bar = syncEl('div', { id: 'searchBar' });
-    const openBtn = syncEl('button', { type: 'button', textContent: '🔍 Rechercher', onclick: () => showResults() });
-    bar.append(openBtn);
     songSelect.after(bar);
 
     const icon = d => `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
@@ -2282,6 +2282,13 @@
     results.append(head, search, rows);
     results.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') hideResults(); });
     document.body.append(results);
+    // La loupe prend la place des notes en haut à gauche ; le téléchargement passe dans la recherche
+    const logoWrap = document.getElementById('logoWrap');
+    const searchBtn = iconBtn('M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4.5 4.5', 'Rechercher', () => { search.value = ''; showResults(); });
+    searchBtn.id = 'searchBtn';
+    searchBtn.className = 'bg-amber-500 text-white p-2 rounded-xl shadow-md shrink-0';
+    logoWrap.before(searchBtn);
+    head.prepend(logoWrap);
     function hideResults() { results.classList.add('hidden'); }
 
     document.head.insertAdjacentHTML('beforeend', `<style>
@@ -2466,8 +2473,10 @@
     const logoLink = document.getElementById('logoLink');
     logoLink.insertAdjacentHTML('beforeend', '<svg id="logoMarks" style="display:none" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>');
     function markIcon(on) {
-        logoLink.querySelectorAll('svg').forEach(v => v.style.display = (v.id === 'logoMarks') === on ? '' : 'none');
-        logoLink.title = on ? tr('Signets du PDF') : '';
+        const btn = document.getElementById('searchBtn');
+        btn.querySelector('path').setAttribute('d', on ? 'M4 6h16M4 12h16M4 18h10' : 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4.5 4.5');
+        btn.title = tr(on ? 'Signets du PDF' : 'Rechercher');
+        document.getElementById('logoWrap').style.display = on ? 'none' : '';
     }
     logoLink.addEventListener('click', e => {
         if (!pdfMode) return;
@@ -2517,7 +2526,7 @@
         ['Aucun groupe actif. Démarrez-en un.', 'Žádná aktivní skupina. Založte ji.', 'No active group. Start one.'], ['Aucune playlist.', 'Žádný playlist.', 'No playlist.'], ['Rechercher…', 'Hledat…', 'Search…'], ['Nom de la playlist', 'Název playlistu', 'Playlist name'],
         ['Chanson partagée avec le groupe.', 'Písnička sdílena se skupinou.', 'Song shared with the group.'], ['Vous avez quitté le groupe.', 'Opustili jste skupinu.', 'You left the group.'], ["Choisissez d'abord une chanson.", 'Nejprve vyberte písničku.', 'Choose a song first.'],
         ['Modifications non enregistrées', 'Neuložené změny', 'Unsaved changes'], ['Changer de chanson', 'Změnit písničku', 'Change song'], ['Continuer', 'Pokračovat', 'Continue'], ['Synchronisation impossible', 'Synchronizace selhala', 'Sync failed'],
-        ['Signets du PDF', 'Záložky PDF', 'PDF bookmarks'], ['Ce PDF doit contenir du texte et des signets.', 'PDF musí obsahovat text a záložky.', 'This PDF needs text and bookmarks.'], ['Ouvrir un PDF', 'Otevřít PDF', 'Open a PDF'], ['🔍 Rechercher', '🔍 Hledat', '🔍 Search'], ['Ouvrir un fichier', 'Otevřít soubor', 'Open a file'], ['Fermer', 'Zavřít', 'Close'], ['Changer de carnet', 'Změnit zpěvník', 'Change songbook'], ['Télécharger', 'Stáhnout', 'Download']
+        ['Signets du PDF', 'Záložky PDF', 'PDF bookmarks'], ['Ce PDF doit contenir du texte et des signets.', 'PDF musí obsahovat text a záložky.', 'This PDF needs text and bookmarks.'], ['Ouvrir un PDF', 'Otevřít PDF', 'Open a PDF'], ['Rechercher', 'Hledat', 'Search'], ['Ouvrir un fichier', 'Otevřít soubor', 'Open a file'], ['Fermer', 'Zavřít', 'Close'], ['Changer de carnet', 'Změnit zpěvník', 'Change songbook'], ['Télécharger', 'Stáhnout', 'Download']
     ];
     let lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
     lang = lang === 'fr' ? 'fr' : ['cs', 'sk'].includes(lang) ? 'cz' : 'en';
