@@ -1,4 +1,4 @@
-<!-- Carnet de chants — version 1.5 — généré le 2026-12-25 à 09:17 UTC -->
+<!-- Carnet de chants — version 1.51 — généré le 2026-12-25 à 09:50 UTC -->
 <!DOCTYPE html>
 <html lang="fr" class="h-full">
 <head>
@@ -2085,7 +2085,7 @@
 		authDomain: "carnetchants.firebaseapp.com",
 		databaseURL: "https://carnetchants-default-rtdb.europe-west1.firebasedatabase.app",
 		projectId: "carnetchants",
-		appId: "1:96239503634:web:4c1aa06a20b2a2f773cbcb"		
+		appId: "1:96239503634:web:4c1aa06a20b2a2f773cbcb"	
     };
     const FB_SDK = 'https://www.gstatic.com/firebasejs/12.0.0/';
     const GROUP_MAX_AGE = 12 * 3600 * 1000;   // un groupe inactif depuis 12 h n'est plus proposé
@@ -2257,9 +2257,6 @@
         #searchBar select option { color: #1e293b; }
         #plBtn { padding: .35rem .5rem; border-radius: .75rem; background: #0ea5e9; color: #fff; }
         #plBtn.on { background: #f59e0b; }
-        #results { top: 4rem; left: .5rem; width: min(24rem, 95vw); max-height: 60vh; overflow-y: auto; }
-        #results div { display: flex; gap: .5rem; align-items: center; padding: .3rem 0; }
-        #results span { flex: 1; cursor: pointer; }
     </style>`);
     const bar = syncEl('div', { id: 'searchBar' });
     const openBtn = syncEl('button', { type: 'button', textContent: '🔍 Rechercher', onclick: () => showResults() });
